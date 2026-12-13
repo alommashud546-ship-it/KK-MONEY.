@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KK MONEY</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header>
+  <div class="logo">KK <span>MONEY</span></div>
+  <button id="logout" class="secondary" hidden>Logout</button>
+</header>
+
+<main>
+  <section id="auth" class="panel">
+    <h1>Welcome to KK MONEY</h1>
+    <p class="muted">Your demo wallet dashboard</p>
+    <input id="email" type="email" placeholder="Email address">
+    <input id="password" type="password" placeholder="Password (8+ characters)">
+    <div class="actions">
+      <button id="login">Login</button>
+      <button id="register" class="secondary">Register</button>
+    </div>
+    <p id="authMessage" class="message"></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="panel">
+      <p class="muted">Available demo balance</p>
+      <h1 id="balance">0.00 USDT</h1>
+      <p class="muted">Illustrative rate: ₹109 / USDT</p>
+      <p id="welcome"></p>
+    </div>
+
+    <nav class="actions">
+      <button data-page="buy">Buy</button>
+      <button data-page="sell">Sell</button>
+      <button data-page="history">History</button>
+    </nav>
+
+    <section id="buyPage" class="panel page" hidden>
+      <h2>Buy USDT – Demo</h2>
+      <p>Minimum demo request: 50 USDT</p>
+      <p>Network: BEP20 / BNB Chain</p>
+      <div class="notice">
+        DEMO MODE: No real deposit address or payment is active.
+      </div>
+      <label>Amount (USDT)</label>
+      <input id="buyAmount" type="number" min="50" step="0.01" placeholder="50">
+      <label>Demo transaction reference</label>
+      <input id="buyReference" maxlength="100" placeholder="TEST-REFERENCE">
+      <button id="submitBuy">Submit demo buy request</button>
+    </section>
+
+    <section id="sellPage" class="panel page" hidden>
+      <h2>Sell – Demo</h2>
+      <p>Choose a demo payout method. No payment is sent.</p>
+      <label>Provider</label>
+      <select id="provider">
+        <option>PhonePe (demo)</option>
+        <option>Navi (demo)</option>
+        <option>MobiKwik (demo)</option>
+        <option>Paytm Business (demo)</option>
+        <option>BharatPe Business (demo)</option>
+      </select>
+      <label>Demo payout reference</label>
+      <input id="sellReference" maxlength="100" placeholder="TEST-PAYOUT">
+      <p class="muted">The admin sets the demo sell amount when reviewing your request.</p>
+      <button id="submitSell">Submit demo sell request</button>
+    </section>
+
+    <section id="historyPage" class="panel page" hidden>
+      <h2>Transaction history</h2>
+      <div id="history"></div>
+    </section>
+
+    <section id="adminPage" class="panel page" hidden>
+      <h2>Private admin panel</h2>
+      <p class="muted">Server-verified administrator access</p>
+      <button id="refreshAdmin" class="secondary">Refresh requests</button>
+      <div id="adminRequests"></div>
+    </section>
+  </section>
+  <p id="globalMessage" class="message"></p>
+</main>
+
+<footer>KK MONEY · Demo application · No real-money transactions</footer>
+<script src="app.js"></script>
+</body>
+</html>
+￼Enter
